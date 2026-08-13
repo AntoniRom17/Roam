@@ -1,0 +1,10 @@
+.onboarding { min-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 32px); grid-template-rows: auto 1fr auto; align-items: center; position: relative; padding-top: 16px; }
+.onboarding__skip { justify-self: end; min-height: 44px; padding: 0 8px; background: none; color: var(--text-secondary); font-size: 14px; font-weight: 700; cursor: pointer; }
+.onboarding__mark { width: 82px; height: 82px; display: grid; place-items: center; align-self: end; margin-bottom: 28px; border-radius: 28px; background: var(--accent); color: var(--accent-contrast); box-shadow: 0 16px 42px color-mix(in srgb, var(--accent) 26%, transparent); transform: rotate(-4deg); }
+.onboarding__copy { align-self: start; }
+.onboarding__copy h1 { max-width: 10ch; margin-bottom: 16px; font-family: var(--font-editorial); font-size: clamp(44px, 13vw, 62px); font-weight: 500; letter-spacing: -.06em; line-height: .98; }
+.onboarding__copy > p:last-child { max-width: 34ch; color: var(--text-secondary); font-size: 17px; }
+.onboarding__footer { display: grid; gap: 22px; }
+.onboarding__dots { display: flex; gap: 6px; }
+.onboarding__dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--separator-strong); transition: width var(--duration), background var(--duration); }
+.onboarding__dots span.is-active { width: 26px; border-radius: 9px; background: var(--accent); }
