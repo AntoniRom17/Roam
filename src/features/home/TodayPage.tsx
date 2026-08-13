@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { CalendarPlus, Hotel, Luggage, Plane, Plus, Route } from 'lucide-react';
+import { CalendarPlus, Hotel, Plane, Plus, Route } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { AppHeader } from '../../components/navigation/AppHeader';
 import { EmptyState } from '../../components/common/EmptyState';

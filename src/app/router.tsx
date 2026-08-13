@@ -19,7 +19,9 @@ const SearchPage = lazy(() => import('../features/search/SearchPage').then((modu
 const MorePage = lazy(() => import('../features/settings/MorePage').then((module) => ({ default: module.MorePage })));
 const BackupPage = lazy(() => import('../features/settings/BackupPage').then((module) => ({ default: module.BackupPage })));
 const StoragePage = lazy(() => import('../features/settings/StoragePage').then((module) => ({ default: module.StoragePage })));
-const InfoPages = lazy(() => import('../features/settings/InfoPages'));
+const InstallPage = lazy(() => import('../features/settings/InfoPages').then((module) => ({ default: module.InstallPage })));
+const PrivacyPage = lazy(() => import('../features/settings/InfoPages').then((module) => ({ default: module.PrivacyPage })));
+const AboutPage = lazy(() => import('../features/settings/InfoPages').then((module) => ({ default: module.AboutPage })));
 
 function PendingPage() { return <div className="page"><div className="skeleton-card" /></div>; }
 function Deferred({ children }: { children: React.ReactNode }) { return <Suspense fallback={<PendingPage />}>{children}</Suspense>; }
@@ -47,8 +49,8 @@ export const router = createBrowserRouter([{ element: <AppShell />, children: [
   { path: '/more', element: <Deferred><MorePage /></Deferred> },
   { path: '/backup', element: <Deferred><BackupPage /></Deferred> },
   { path: '/storage', element: <Deferred><StoragePage /></Deferred> },
-  { path: '/install', element: <Deferred><InfoPages.InstallPage /></Deferred> },
-  { path: '/privacy', element: <Deferred><InfoPages.PrivacyPage /></Deferred> },
-  { path: '/about', element: <Deferred><InfoPages.AboutPage /></Deferred> },
+  { path: '/install', element: <Deferred><InstallPage /></Deferred> },
+  { path: '/privacy', element: <Deferred><PrivacyPage /></Deferred> },
+  { path: '/about', element: <Deferred><AboutPage /></Deferred> },
   { path: '*', element: <Navigate to="/today" replace /> },
 ]}]);

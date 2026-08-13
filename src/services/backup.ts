@@ -84,7 +84,7 @@ export function validateBackup(metadata: unknown, data: unknown, filePaths: Set<
       }
     });
   }
-  const count = Object.values(records).reduce((total, value) => total + (Array.isArray(value) ? value.length : 0), 0);
+  const count = Object.values(records).reduce<number>((total, value) => total + (Array.isArray(value) ? value.length : 0), 0);
   return { valid: issues.length === 0, issues, metadata: meta as unknown as BackupMetadata, recordCount: count };
 }
 
