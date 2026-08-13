@@ -10,7 +10,8 @@ export function BottomSheet({ open, title, description, onClose, children }: { o
     if (!open) return;
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const panel = panelRef.current;
-    panel?.querySelector<HTMLElement>('input, select, textarea, button')?.focus();
+    const preferred = panel?.querySelector<HTMLElement>('input:not([type="hidden"]), select, textarea');
+    (preferred ?? panel?.querySelector<HTMLElement>('button'))?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
       if (event.key === 'Tab' && panel) {
