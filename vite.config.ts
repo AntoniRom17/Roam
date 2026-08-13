@@ -8,7 +8,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       injectRegister: null,
-      includeAssets: ['icons/apple-touch-icon.png', 'icons/roam-mark.svg'],
+      includeAssets: ['icons/apple-touch-icon.png'],
       manifest: {
         name: 'Roam — Personal Travel OS',
         short_name: 'Roam',
@@ -46,4 +46,3 @@ export default defineConfig({
     sourcemap: true,
   },
 });
-
