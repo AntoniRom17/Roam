@@ -8,6 +8,7 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.ts'],
     globals: true,
     css: true,
+    exclude: ['e2e/**', 'node_modules/**', 'dist/**', 'test-results/**'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],
@@ -15,4 +16,3 @@ export default defineConfig({
     },
   },
 });
-
