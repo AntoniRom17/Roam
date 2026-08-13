@@ -1,0 +1,15 @@
+import { Check, CloudOff, Compass, LockKeyhole, Share, Smartphone } from 'lucide-react';
+import { AppHeader } from '../../components/navigation/AppHeader';
+
+export function InstallPage() {
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || ('standalone' in navigator && Boolean((navigator as Navigator & { standalone?: boolean }).standalone));
+  return <div className="page"><AppHeader title="Install Roam" back />{standalone ? <section className="installed-card card"><Check size={24} /><div><h2>Roam is installed.</h2><p>You’re using the Home Screen app.</p></div></section> : <section className="install-guide"><div className="install-phone"><span className="install-phone__island" /><Compass size={46} /><strong>Roam</strong></div><div className="install-steps"><div><span>1</span><p>Open Roam in <strong>Safari</strong>.</p></div><div><span>2</span><p>Tap the <Share size={17} /> <strong>Share</strong> button.</p></div><div><span>3</span><p>Choose <strong>Add to Home Screen</strong>.</p></div><div><span>4</span><p>Tap <strong>Add</strong>.</p></div></div></section>}<div className="privacy-note"><CloudOff size={18} /><p>Open Roam once while online so the application shell can be saved for offline use.</p></div></div>;
+}
+
+export function PrivacyPage() {
+  return <div className="page"><AppHeader title="Privacy" back /><section className="privacy-hero"><LockKeyhole size={30} /><h2>Private by architecture.</h2><p>Roam has no account system and no trip-data server.</p></section><div className="prose-card card"><h2>What is stored</h2><p>Your trips, plans, files, photos, notes, and confirmations are stored in this browser’s IndexedDB database. Appearance and small display settings use localStorage.</p><h2>What leaves your device</h2><p>Nothing in Roam automatically uploads your travel data. Files leave only when you intentionally export or share them.</p><h2>What to protect against</h2><p>Clearing Safari website data, uninstalling browser data, or losing the device can remove Roam’s local records. Export ZIP backups periodically and store them somewhere you trust.</p><h2>Security</h2><p>Roam relies on the security of your device and browser. It does not claim end-to-end encryption or protect data from someone who can unlock your device.</p></div></div>;
+}
+
+export function AboutPage() {
+  return <div className="page"><AppHeader title="About" back /><section className="about-card"><span className="about-mark"><Compass size={34} /></span><h2>Roam</h2><p>Everything for the trip, exactly when you need it.</p><span className="pill"><Smartphone size={13} /> Version 1.0.0</span></section><div className="prose-card card"><h2>Made for real travel</h2><p>Roam is an iPhone-first personal travel operating system: quiet before the journey, decisive when you’re standing at a gate, and useful again when the memories settle.</p><p>There are no live flight claims, map dependencies, or background services. The information you enter is the information Roam reliably keeps.</p></div></div>;
+}
