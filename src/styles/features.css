@@ -8,3 +8,48 @@
 .onboarding__dots { display: flex; gap: 6px; }
 .onboarding__dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--separator-strong); transition: width var(--duration), background var(--duration); }
 .onboarding__dots span.is-active { width: 26px; border-radius: 9px; background: var(--accent); }
+
+.trip-card { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 14px; min-height: 108px; padding: 14px; transition: transform var(--duration-fast), border-color var(--duration-fast); }
+.trip-card:active { transform: scale(.99); }
+.trip-card__accent { width: 56px; height: 76px; display: grid; place-items: center; overflow: hidden; border-radius: 16px; background: linear-gradient(160deg, var(--accent), #9b7952); color: white; }
+.trip-card__accent span { font-family: var(--font-editorial); font-size: 32px; opacity: .92; }
+.trip-card__body { min-width: 0; }
+.trip-card__body h3 { margin: 3px 0 7px; overflow: hidden; font-family: var(--font-editorial); font-size: 23px; font-weight: 500; letter-spacing: -.03em; text-overflow: ellipsis; white-space: nowrap; }
+.trip-card__body > p:last-child { display: flex; align-items: center; gap: 5px; color: var(--text-secondary); font-size: 12px; }
+.trip-card__chevron { color: var(--text-tertiary); }
+.create-trip { padding-top: 8px; }
+.form-error { padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--danger) 10%, transparent); color: var(--danger); font-size: 13px; }
+
+.welcome-card, .trip-hero { overflow: hidden; position: relative; display: grid; gap: 13px; padding: 27px 24px; border-radius: var(--radius-lg); background: var(--accent); color: var(--accent-contrast); box-shadow: 0 18px 46px color-mix(in srgb, var(--accent) 23%, transparent); }
+.welcome-card::after, .trip-hero::after { content: ""; position: absolute; right: -55px; bottom: -90px; width: 190px; height: 190px; border: 1px solid rgba(255,255,255,.17); border-radius: 50%; box-shadow: 0 0 0 34px rgba(255,255,255,.04), 0 0 0 68px rgba(255,255,255,.03); }
+.welcome-card h2, .trip-hero h2 { position: relative; z-index: 1; max-width: 12ch; font-family: var(--font-editorial); font-size: clamp(34px, 10vw, 48px); font-weight: 500; letter-spacing: -.05em; line-height: 1.02; }
+.welcome-card > p { max-width: 36ch; color: color-mix(in srgb, var(--accent-contrast) 74%, transparent); }
+.welcome-card .button { z-index: 1; width: fit-content; background: var(--accent-contrast); color: var(--accent); }
+.trip-hero .eyebrow { color: color-mix(in srgb, var(--accent-contrast) 72%, transparent); }
+.trip-hero__meta { z-index: 1; display: flex; flex-wrap: wrap; gap: 7px 18px; font-size: 13px; font-weight: 680; }
+.trip-hero__meta span:last-child { color: color-mix(in srgb, var(--accent-contrast) 72%, transparent); }
+.prep-grid { display: grid; gap: 10px; }
+.prep-card { min-height: 90px; display: flex; align-items: center; gap: 15px; padding: 13px 16px; }
+.prep-card > span:last-child { min-width: 0; display: grid; gap: 3px; }
+.prep-card small { overflow: hidden; color: var(--text-secondary); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.round-icon { width: 48px; height: 48px; display: grid; flex: none; place-items: center; border-radius: 50%; background: var(--surface-accent); color: var(--accent); }
+.itinerary-list { display: grid; }
+.itinerary-card { display: grid; grid-template-columns: 76px 20px 1fr; align-items: stretch; min-height: 108px; }
+.itinerary-card__time { padding-top: 17px; display: grid; align-content: start; gap: 2px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.itinerary-card__time strong { font-size: 13px; }
+.itinerary-card__time span { color: var(--text-tertiary); font-size: 10px; }
+.itinerary-card__rail { display: grid; justify-items: center; position: relative; }
+.itinerary-card__rail::before { content: ""; width: 1px; height: 100%; background: var(--separator-strong); }
+.itinerary-card__rail span { position: absolute; top: 22px; width: 9px; height: 9px; border: 2px solid var(--bg); border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.itinerary-card__content { position: relative; display: grid; align-content: center; gap: 7px; margin: 5px 0 10px 9px; padding: 15px; border: 1px solid var(--separator); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-sm); }
+.itinerary-card__content h3 { font-size: 16px; letter-spacing: -.015em; }
+.itinerary-card__content > p { display: flex; align-items: center; gap: 5px; font-size: 12px; }
+.favorite { color: var(--warning); }
+.confirmation { display: grid; gap: 2px; margin-top: 3px; padding: 9px 11px; border-radius: 11px; background: var(--surface-inset); }
+.confirmation span { color: var(--text-tertiary); font-size: 9px; font-weight: 780; letter-spacing: .08em; text-transform: uppercase; }
+.confirmation strong { overflow-wrap: anywhere; font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 15px; letter-spacing: .06em; }
+.reorder-controls { position: absolute; top: 8px; right: 8px; display: flex; }
+.reorder-controls button { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 9px; background: transparent; color: var(--text-secondary); cursor: pointer; }
+.reorder-controls button:disabled { opacity: .25; }
+.skeleton-card { height: 220px; border-radius: var(--radius-lg); background: linear-gradient(90deg, var(--surface-inset), var(--surface-solid), var(--surface-inset)); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+@keyframes shimmer { to { background-position-x: -200%; } }
