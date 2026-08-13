@@ -2,7 +2,7 @@ import JSZip from 'jszip';
 import { db } from '../db/database';
 import { BACKUP_FORMAT_VERSION, DATABASE_SCHEMA_VERSION } from '../types/backup';
 import type { BackupArchive, BackupData, BackupMetadata, BackupValidationIssue, BackupValidationResult, ImportMode } from '../types/backup';
-import type { DomainTables, StoredDocument, TripPhoto } from '../types/domain';
+import type { DomainTables } from '../types/domain';
 
 const tableNames: (keyof DomainTables)[] = [
   'trips', 'itineraryItems', 'places', 'reservations', 'flights', 'lodging', 'transportation',
@@ -110,15 +110,18 @@ export async function restoreBackup(archive: BackupArchive, mode: ImportMode): P
   const documents = archive.data.documents.map((record) => {
     const blob = record.blobPath ? archive.blobs.get(record.blobPath) : undefined;
     if (!blob) throw new Error(`A document file is missing for ${record.name}.`);
-    const { blobPath: _blobPath, ...document } = record;
-    return { ...document, blob } as StoredDocument;
+    const { blobPath, ...document } = record;
+    void blobPath;
+    return { ...document, blob };
   });
   const photos = archive.data.photos.map((record) => {
     const blob = record.blobPath ? archive.blobs.get(record.blobPath) : undefined;
     const thumbnail = record.thumbnailPath ? archive.blobs.get(record.thumbnailPath) : undefined;
     if (!blob || !thumbnail) throw new Error(`A photo file is missing for ${record.name}.`);
-    const { blobPath: _blobPath, thumbnailPath: _thumbnailPath, ...photo } = record;
-    return { ...photo, blob, thumbnail } as TripPhoto;
+    const { blobPath, thumbnailPath, ...photo } = record;
+    void blobPath;
+    void thumbnailPath;
+    return { ...photo, blob, thumbnail };
   });
   await db.transaction('rw', db.tables, async () => {
     if (mode === 'replace') await Promise.all(db.tables.map((table) => table.clear()));

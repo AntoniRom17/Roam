@@ -4,13 +4,14 @@ import { Button } from '../../components/common/Button';
 import { SelectField, TextAreaField, TextField } from '../../components/common/Field';
 import { travelRepository } from '../../repositories/travelRepository';
 import type { Trip } from '../../types/domain';
+import { formValue } from '../../lib/records';
 
 export type TravelMode = 'transport' | 'stays' | 'reservations';
 
 export function AddTravelSheet({ trip, mode, open, onClose }: { trip: Trip; mode: TravelMode; open: boolean; onClose: () => void }) {
   const [kind, setKind] = useState(mode === 'transport' ? 'Flight' : mode === 'reservations' ? 'Restaurant' : 'Hotel');
   const [error, setError] = useState(''); const [busy, setBusy] = useState(false);
-  const value = (data: FormData, key: string) => String(data.get(key) || '').trim();
+  const value = formValue;
   const submit = async (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); setBusy(true); setError(''); const form = event.currentTarget; const data = new FormData(form); try {
     if (mode === 'transport' && kind === 'Flight') await travelRepository.createFlight({ tripId: trip.id, airline: value(data,'airline'), flightNumber: value(data,'flightNumber'), departureAirport: value(data,'departureAirport').toUpperCase(), arrivalAirport: value(data,'arrivalAirport').toUpperCase(), departureDate: value(data,'departureDate'), departureTime: value(data,'departureTime'), arrivalDate: value(data,'arrivalDate') || undefined, arrivalTime: value(data,'arrivalTime') || undefined, terminal: value(data,'terminal') || undefined, gate: value(data,'gate') || undefined, seat: value(data,'seat') || undefined, cabin: value(data,'cabin') || undefined, confirmationNumber: value(data,'confirmation') || undefined, notes: value(data,'notes') || undefined });
     else if (mode === 'transport') await travelRepository.createTransportation({ tripId: trip.id, mode: kind as 'Train' | 'Bus' | 'Ferry' | 'Rental Car' | 'Taxi' | 'Transfer' | 'Other', provider: value(data,'provider') || undefined, origin: value(data,'origin'), destination: value(data,'destination'), date: value(data,'date'), departureTime: value(data,'departureTime') || undefined, arrivalTime: value(data,'arrivalTime') || undefined, confirmationNumber: value(data,'confirmation') || undefined, notes: value(data,'notes') || undefined });

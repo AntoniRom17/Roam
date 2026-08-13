@@ -31,3 +31,8 @@ export function touchRecord<T extends BaseRecord>(
 export function compareUpdatedAt(a: BaseRecord, b: BaseRecord): number {
   return a.updatedAt.localeCompare(b.updatedAt);
 }
+
+export function formValue(data: FormData, key: string): string {
+  const value = data.get(key);
+  return typeof value === 'string' ? value.trim() : '';
+}

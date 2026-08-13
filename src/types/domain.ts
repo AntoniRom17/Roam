@@ -9,15 +9,7 @@ export interface BaseRecord {
   updatedAt: ISODateTime;
 }
 
-export type TripKind =
-  | 'Solo'
-  | 'Couple'
-  | 'Friends'
-  | 'Family'
-  | 'Business'
-  | 'Weekend'
-  | 'Road Trip'
-  | string;
+export type TripKind = string;
 
 export interface Trip extends BaseRecord {
   name: string;
@@ -32,21 +24,7 @@ export interface Trip extends BaseRecord {
   archived: boolean;
 }
 
-export type ItineraryCategory =
-  | 'Flight'
-  | 'Hotel'
-  | 'Restaurant'
-  | 'Coffee'
-  | 'Activity'
-  | 'Sightseeing'
-  | 'Shopping'
-  | 'Nightlife'
-  | 'Transport'
-  | 'Meeting'
-  | 'Check-In'
-  | 'Check-Out'
-  | 'Other'
-  | string;
+export type ItineraryCategory = string;
 
 export interface ItineraryItem extends BaseRecord {
   tripId: Id;

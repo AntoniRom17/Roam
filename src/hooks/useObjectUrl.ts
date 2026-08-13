@@ -1,11 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 
 export function useObjectUrl(blob: Blob | undefined): string | undefined {
-  const [url, setUrl] = useState<string>();
+  const url = useMemo(() => blob ? URL.createObjectURL(blob) : undefined, [blob]);
   useEffect(() => {
-    if (!blob) { setUrl(undefined); return; }
-    const next = URL.createObjectURL(blob); setUrl(next);
-    return () => URL.revokeObjectURL(next);
-  }, [blob]);
+    return () => { if (url) URL.revokeObjectURL(url); };
+  }, [url]);
   return url;
 }
