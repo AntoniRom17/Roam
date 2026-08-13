@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('first launch creates a trip and itinerary item', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('heading', { name: 'Every trip, in one place.' })).toBeVisible();
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('button', { name: 'Continue' }).click();
@@ -27,7 +27,7 @@ test('first launch creates a trip and itinerary item', async ({ page }) => {
 });
 
 test('direct SPA routes and PWA manifest remain available', async ({ page }) => {
-  await page.goto('/privacy');
+  await page.goto('/privacy', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('heading', { name: 'Privacy' })).toBeVisible();
   const manifest = await page.request.get('/manifest.webmanifest');
   expect(manifest.ok()).toBeTruthy();
