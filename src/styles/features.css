@@ -84,3 +84,55 @@
 .empty-day { width: calc(100% - 96px); min-height: 54px; margin-left: 96px; border: 1px dashed var(--separator-strong); border-radius: 16px; background: transparent; color: var(--text-tertiary); cursor: pointer; }
 .check-row { min-height: 48px; display: flex; align-items: center; gap: 11px; padding: 11px 13px; border-radius: 14px; background: var(--surface-inset); cursor: pointer; }
 .check-row input { width: 21px; height: 21px; accent-color: var(--accent); }
+
+.travel-card { position: relative; display: grid; gap: 12px; padding: 19px; }
+.travel-card h2 { padding-right: 30px; font-family: var(--font-editorial); font-size: 24px; font-weight: 500; letter-spacing: -.025em; }
+.travel-card__delete { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: transparent; color: var(--text-tertiary); cursor: pointer; }
+.flight-card { overflow: hidden; background: linear-gradient(160deg, var(--surface-solid), var(--surface-accent)); }
+.flight-card__route { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 14px; padding-right: 26px; }
+.flight-card__route > span { display: grid; }
+.flight-card__route > span:last-child { text-align: right; }
+.flight-card__route small, .travel-card__details small { color: var(--text-tertiary); font-size: 9px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.flight-card__route strong { font-family: var(--font-editorial); font-size: 35px; font-weight: 500; letter-spacing: -.04em; }
+.flight-card__line { display: flex; align-items: center; color: var(--accent); }
+.flight-card__line span { height: 1px; flex: 1; background: var(--separator-strong); }
+.travel-card__details { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 10px; padding-top: 12px; border-top: 1px dashed var(--separator-strong); }
+.travel-card__details span { display: grid; gap: 3px; }
+.travel-card__details strong { font-size: 12px; }
+.filter-pills { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; }
+.filter-pills button, .utility-chip { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: none; padding: 0 15px; border-radius: var(--radius-pill); background: var(--surface-inset); color: var(--text-secondary); font-size: 12px; font-weight: 720; cursor: pointer; }
+.filter-pills button.is-active { background: var(--accent); color: var(--accent-contrast); }
+.place-grid, .notes-grid { display: grid; gap: 11px; }
+.place-card, .note-card { display: grid; gap: 9px; padding: 17px; }
+.place-card h2, .note-card h2 { font-family: var(--font-editorial); font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+.place-card > p.muted { font-size: 12px; }
+.state-button { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--surface-inset); color: var(--text-tertiary); cursor: pointer; }
+.state-button.is-active { background: var(--surface-accent); color: var(--accent); }
+.place-card__footer { margin-top: 4px; color: var(--text-secondary); font-size: 11px; }
+.place-card__footer button, .note-card__delete { background: transparent; color: var(--text-tertiary); cursor: pointer; }
+.packing-summary { display: flex; align-items: center; gap: 17px; }
+.packing-summary > div { display: grid; gap: 4px; }
+.packing-summary h2 { font-family: var(--font-editorial); font-size: 22px; font-weight: 500; }
+.packing-summary > div > p:last-child { color: var(--text-secondary); font-size: 12px; }
+.packing-groups { display: grid; gap: 24px; }
+.check-list { overflow: hidden; }
+.check-item { min-height: 52px; display: grid; grid-template-columns: 44px 1fr auto; align-items: center; border-bottom: 1px solid var(--separator); }
+.check-item:last-child { border-bottom: 0; }
+.check-item button { width: 44px; height: 44px; display: grid; place-items: center; background: transparent; color: var(--text-tertiary); cursor: pointer; }
+.check-item > button:first-child { color: var(--accent); }
+.check-item span { padding: 9px 0; }
+.check-item small { color: var(--text-tertiary); }
+.check-item.is-complete span { color: var(--text-tertiary); text-decoration: line-through; }
+.note-card > p { max-height: 12em; overflow: auto; color: var(--text-secondary); white-space: pre-wrap; }
+.note-card__delete { width: fit-content; min-height: 40px; display: flex; align-items: center; gap: 5px; font-size: 11px; }
+.document-card { min-height: 74px; display: grid; grid-template-columns: auto 1fr 44px 44px; align-items: center; gap: 8px; padding: 10px 12px; }
+.document-card > div { min-width: 0; display: grid; gap: 2px; }
+.document-card strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.document-card small { color: var(--text-tertiary); font-size: 11px; }
+.document-card > button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: transparent; color: var(--text-secondary); cursor: pointer; }
+.photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.photo-card { position: relative; aspect-ratio: 1 / 1.1; overflow: hidden; border-radius: var(--radius-md); background: var(--surface-inset); }
+.photo-card img { width: 100%; height: 100%; object-fit: cover; }
+.photo-card__actions { position: absolute; right: 7px; bottom: 7px; display: flex; gap: 5px; }
+.photo-card__actions button { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; background: rgba(15,18,16,.65); color: white; backdrop-filter: blur(10px); cursor: pointer; }
+.photo-card__actions button.is-active { color: #ffd383; }
