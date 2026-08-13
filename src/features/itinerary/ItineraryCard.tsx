@@ -1,0 +1,7 @@
+import { ChevronDown, ChevronUp, MapPin, Star } from 'lucide-react';
+import { formatTime } from '../../lib/dates';
+import type { ItineraryItem } from '../../types/domain';
+
+export function ItineraryCard({ item, canMoveUp = false, canMoveDown = false, onMove }: { item: ItineraryItem; canMoveUp?: boolean; canMoveDown?: boolean; onMove?: (direction: -1 | 1) => void }) {
+  return <article className="itinerary-card"><div className="itinerary-card__time"><strong>{item.allDay ? 'All day' : formatTime(item.startTime)}</strong>{item.endTime && <span>to {formatTime(item.endTime)}</span>}</div><div className="itinerary-card__rail" aria-hidden="true"><span /></div><div className="itinerary-card__content"><div className="card-row"><span className="pill">{item.category}</span>{item.favorite && <Star size={15} fill="currentColor" className="favorite" aria-label="Favorite" />}</div><h3>{item.title}</h3>{item.location && <p className="muted"><MapPin size={14} /> {item.location}</p>}{item.confirmationNumber && <div className="confirmation"><span>Confirmation</span><strong>{item.confirmationNumber}</strong></div>}{onMove && <div className="reorder-controls"><button disabled={!canMoveUp} onClick={() => onMove(-1)} aria-label={`Move ${item.title} earlier`}><ChevronUp size={17} /></button><button disabled={!canMoveDown} onClick={() => onMove(1)} aria-label={`Move ${item.title} later`}><ChevronDown size={17} /></button></div>}</div></article>;
+}
